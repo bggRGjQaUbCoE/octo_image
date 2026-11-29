@@ -1,6 +1,10 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:octo_image/octo_image.dart';
+import 'package:octo_image/src/errors.dart';
+import 'package:octo_image/src/placeholders.dart';
+import 'package:octo_image/src/progress_indicators.dart';
+import 'package:piliplus_share/image_layout/image_layout.dart';
 
 List<OctoPlaceholderBuilder> placeholderBuilders = [
   OctoPlaceholder.circularProgressIndicator(),
@@ -11,7 +15,7 @@ List<OctoPlaceholderBuilder> placeholderBuilders = [
   OctoPlaceholder.frame(),
 ];
 
-List<OctoErrorBuilder> errorBuilders = [
+List<ImageErrorWidgetBuilder> errorBuilders = [
   OctoError.circleAvatar(
     backgroundColor: Colors.blue,
     text: const Text('T'),
@@ -19,7 +23,7 @@ List<OctoErrorBuilder> errorBuilders = [
   OctoError.icon(),
 ];
 
-List<OctoProgressIndicatorBuilder> progressIndicators = [
+List<PImageProgressBuilder> progressIndicators = [
   OctoProgressIndicator.circularProgressIndicator(),
 ];
 
@@ -35,10 +39,12 @@ void main() {
                 for (var element in placeholderBuilders) {
                   var placeholder = element(context);
                   expect(placeholder, isNotNull);
-                  list.add(SizedBox(
-                    height: 100,
-                    child: placeholder,
-                  ));
+                  list.add(
+                    SizedBox(
+                      height: 100,
+                      child: placeholder,
+                    ),
+                  );
                 }
                 return ListView(
                   children: list,
@@ -62,10 +68,12 @@ void main() {
                 for (var element in errorBuilders) {
                   var errorWidget = element(context, Exception(), null);
                   expect(errorWidget, isNotNull);
-                  list.add(SizedBox(
-                    height: 100,
-                    child: errorWidget,
-                  ));
+                  list.add(
+                    SizedBox(
+                      height: 100,
+                      child: errorWidget,
+                    ),
+                  );
                 }
                 return ListView(
                   children: list,
@@ -95,10 +103,12 @@ void main() {
                     ),
                   );
                   expect(knownProgress, isNotNull);
-                  list.add(SizedBox(
-                    height: 100,
-                    child: knownProgress,
-                  ));
+                  list.add(
+                    SizedBox(
+                      height: 100,
+                      child: knownProgress,
+                    ),
+                  );
                 }
                 return ListView(
                   children: list,
@@ -120,10 +130,12 @@ void main() {
                 for (var element in progressIndicators) {
                   var unknownProgress = element(context, null);
                   expect(unknownProgress, isNotNull);
-                  list.add(SizedBox(
-                    height: 100,
-                    child: unknownProgress,
-                  ));
+                  list.add(
+                    SizedBox(
+                      height: 100,
+                      child: unknownProgress,
+                    ),
+                  );
                 }
                 return ListView(
                   children: list,
@@ -151,10 +163,12 @@ void main() {
                     ),
                   );
                   expect(unknownSize, isNotNull);
-                  list.add(SizedBox(
-                    height: 100,
-                    child: unknownSize,
-                  ));
+                  list.add(
+                    SizedBox(
+                      height: 100,
+                      child: unknownSize,
+                    ),
+                  );
                 }
                 return ListView(
                   children: list,

@@ -1,9 +1,13 @@
 import 'package:material_ui/material_ui.dart';
-
-import '../octo_image.dart';
+import 'package:octo_image/octo_image.dart';
+import 'package:octo_image/src/errors.dart';
+import 'package:octo_image/src/image_transformers.dart';
+import 'package:octo_image/src/placeholders.dart';
+import 'package:octo_image/src/progress_indicators.dart';
+import 'package:piliplus_share/image_layout/image_layout.dart';
 
 /// OctoSets are predefined combinations of a [OctoPlaceholderBuilder],
-/// [OctoProgressIndicatorBuilder], [OctoImageBuilder] and/or [OctoErrorBuilder].
+/// [PImageProgressBuilder], [OctoImageBuilder] and/or [PImageProgressBuilder].
 /// All sets have at least a placeholder or progress indicator and
 /// an error builder.
 ///
@@ -20,10 +24,10 @@ class OctoSet {
   final OctoPlaceholderBuilder? placeholderBuilder;
 
   /// Widget displayed while the target [imageUrl] is loading.
-  final OctoProgressIndicatorBuilder? progressIndicatorBuilder;
+  final PImageProgressBuilder? progressIndicatorBuilder;
 
   /// Widget displayed while the target [imageUrl] failed loading.
-  final OctoErrorBuilder? errorBuilder;
+  final ImageErrorWidgetBuilder? errorBuilder;
 
   OctoSet({
     this.imageBuilder,
@@ -40,10 +44,14 @@ class OctoSet {
   }) {
     return OctoSet(
       placeholderBuilder: OctoPlaceholder.circleAvatar(
-          backgroundColor: backgroundColor, text: text),
+        backgroundColor: backgroundColor,
+        text: text,
+      ),
       imageBuilder: OctoImageTransformer.circleAvatar(),
-      errorBuilder:
-          OctoError.circleAvatar(backgroundColor: backgroundColor, text: text),
+      errorBuilder: OctoError.circleAvatar(
+        backgroundColor: backgroundColor,
+        text: text,
+      ),
     );
   }
 
@@ -51,8 +59,9 @@ class OctoSet {
   /// placeholder and [OctoError.icon] as error.
   factory OctoSet.circularIndicatorAndIcon({bool showProgress = false}) {
     return OctoSet(
-      placeholderBuilder:
-          showProgress ? null : OctoPlaceholder.circularProgressIndicator(),
+      placeholderBuilder: showProgress
+          ? null
+          : OctoPlaceholder.circularProgressIndicator(),
       progressIndicatorBuilder: showProgress
           ? OctoProgressIndicator.circularProgressIndicator()
           : null,
