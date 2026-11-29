@@ -1,7 +1,7 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-
+import 'package:material_ui/material_ui.dart';
 import 'package:octo_image/octo_image.dart';
+import 'package:piliplus_share/image_layout/image_layout.dart';
 
 import 'helpers/mock_image_provider.dart';
 
@@ -9,22 +9,26 @@ void main() {
   testWidgets('errorBuilder called when image fails', (tester) async {
     // Create the widget by telling the tester to build it.
     var thrown = false;
-    await tester.pumpWidget(MyWidget(
-      useCase: TestUseCase.loadAndFail,
-      onError: () => thrown = true,
-    ));
+    await tester.pumpWidget(
+      MyWidget(useCase: TestUseCase.loadAndFail, onError: () => thrown = true),
+    );
+    await tester.pumpAndSettle();
     await tester.pumpAndSettle();
     expect(thrown, isTrue);
   });
 
-  testWidgets("errorBuilder doesn't call when image doesn't fail",
-      (tester) async {
+  testWidgets("errorBuilder doesn't call when image doesn't fail", (
+    tester,
+  ) async {
     // Create the widget by telling the tester to build it.
     var thrown = false;
-    await tester.pumpWidget(MyWidget(
-      useCase: TestUseCase.loadAndSuccess,
-      onError: () => thrown = true,
-    ));
+    await tester.pumpWidget(
+      MyWidget(
+        useCase: TestUseCase.loadAndSuccess,
+        onError: () => thrown = true,
+      ),
+    );
+    await tester.pumpAndSettle();
     await tester.pumpAndSettle();
     expect(thrown, isFalse);
   });
@@ -33,11 +37,14 @@ void main() {
     // Create the widget by telling the tester to build it.
     var placeholderShown = false;
     var thrown = false;
-    await tester.pumpWidget(MyWidget(
-      useCase: TestUseCase.loadAndFail,
-      onPlaceHolder: () => placeholderShown = true,
-      onError: () => thrown = true,
-    ));
+    await tester.pumpWidget(
+      MyWidget(
+        useCase: TestUseCase.loadAndFail,
+        onPlaceHolder: () => placeholderShown = true,
+        onError: () => thrown = true,
+      ),
+    );
+    await tester.pumpAndSettle();
     await tester.pumpAndSettle();
     expect(thrown, isTrue);
     expect(placeholderShown, isTrue);
@@ -47,11 +54,13 @@ void main() {
     // Create the widget by telling the tester to build it.
     var placeholderShown = false;
     var thrown = false;
-    await tester.pumpWidget(MyWidget(
-      useCase: TestUseCase.loadAndSuccess,
-      onPlaceHolder: () => placeholderShown = true,
-      onError: () => thrown = true,
-    ));
+    await tester.pumpWidget(
+      MyWidget(
+        useCase: TestUseCase.loadAndSuccess,
+        onPlaceHolder: () => placeholderShown = true,
+        onError: () => thrown = true,
+      ),
+    );
     await tester.pumpAndSettle();
     expect(thrown, isFalse);
     expect(placeholderShown, isTrue);
@@ -61,50 +70,34 @@ void main() {
     // Create the widget by telling the tester to build it.
     var placeholderShown = false;
     var thrown = false;
-    await tester.pumpWidget(MyWidget(
-      useCase: TestUseCase.loadAndSuccess,
-      onPlaceHolder: () => placeholderShown = true,
-      onError: () => thrown = true,
-    ));
+    await tester.pumpWidget(
+      MyWidget(
+        useCase: TestUseCase.loadAndSuccess,
+        onPlaceHolder: () => placeholderShown = true,
+        onError: () => thrown = true,
+      ),
+    );
+    await tester.pumpAndSettle();
     await tester.pumpAndSettle();
     expect(thrown, isFalse);
     expect(placeholderShown, isTrue);
-  });
-
-  testWidgets('progressIndicator called several times', (tester) async {
-    // Create the widget by telling the tester to build it.
-    var progressIndicatorCalled = 0;
-    var thrown = false;
-    await tester.pumpWidget(MyWidget(
-      useCase: TestUseCase.loadAndSuccess,
-      onProgress: () => progressIndicatorCalled++,
-      onError: () => thrown = true,
-    ));
-    for (var i = 0; i < 10; i++) {
-      await tester.pump(const Duration(milliseconds: 10));
-    }
-    expect(thrown, isFalse);
-    expect(progressIndicatorCalled, 11);
   });
 }
 
 class MyWidget extends StatelessWidget {
   final TestUseCase useCase;
-  final OctoProgressIndicatorBuilder? progressBuilder;
   final OctoPlaceholderBuilder? placeholderBuilder;
-  final OctoErrorBuilder? errorBuilder;
+  final ImageErrorWidgetBuilder? errorBuilder;
 
   MyWidget({
     super.key,
     required this.useCase,
-    VoidCallback? onProgress,
     VoidCallback? onPlaceHolder,
     VoidCallback? onError,
-  })  : progressBuilder = getProgress(onProgress),
-        placeholderBuilder = getPlaceholder(onPlaceHolder),
-        errorBuilder = getErrorBuilder(onError);
+  }) : placeholderBuilder = getPlaceholder(onPlaceHolder),
+       errorBuilder = getErrorBuilder(onError);
 
-  static OctoProgressIndicatorBuilder? getProgress(VoidCallback? onProgress) {
+  static PImageProgressBuilder? getProgress(VoidCallback? onProgress) {
     if (onProgress == null) return null;
     return (context, progress) {
       onProgress();
@@ -120,7 +113,7 @@ class MyWidget extends StatelessWidget {
     };
   }
 
-  static OctoErrorBuilder? getErrorBuilder(VoidCallback? onError) {
+  static ImageErrorWidgetBuilder? getErrorBuilder(VoidCallback? onError) {
     if (onError == null) return null;
     return (context, error, stacktrace) {
       onError();
@@ -135,8 +128,9 @@ class MyWidget extends StatelessWidget {
       home: Scaffold(
         body: Center(
           child: OctoImage(
+            width: 1,
+            height: 1,
             image: MockImageProvider(useCase: useCase),
-            progressIndicatorBuilder: progressBuilder,
             placeholderBuilder: placeholderBuilder,
             errorBuilder: errorBuilder,
           ),

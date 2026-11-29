@@ -1,8 +1,7 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:piliplus_share/image_layout/image_layout.dart';
 
-import '../octo_image.dart';
-
-/// Predefined set of [OctoProgressIndicatorBuilder]s. For example:
+/// Predefined set of [PImageProgressBuilder]s. For example:
 ///     OctoImage(
 ///      image: NetworkImage('https://dummyimage.com/600x400/000/fff'),
 ///      progressIndicatorBuilder:
@@ -10,7 +9,7 @@ import '../octo_image.dart';
 ///    );
 class OctoProgressIndicator {
   /// Default [CircularProgressIndicator] with progress if available.
-  static OctoProgressIndicatorBuilder circularProgressIndicator() {
+  static PImageProgressBuilder circularProgressIndicator() {
     return (context, progress) {
       double? value;
       if (progress != null && progress.expectedTotalBytes != null) {

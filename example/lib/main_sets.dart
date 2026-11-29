@@ -1,6 +1,7 @@
 import 'package:example/helpers/mock_image_provider.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:octo_image/octo_image.dart';
+import 'package:octo_image/src/octo_set.dart';
 
 void main() {
   runApp(const MyApp());

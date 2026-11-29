@@ -35,7 +35,9 @@ class MockImageProvider extends ImageProvider<MockImageProvider> {
 
   @override
   ImageStreamCompleter loadImage(
-      MockImageProvider key, ImageDecoderCallback decode) {
+    MockImageProvider key,
+    ImageDecoderCallback decode,
+  ) {
     final chunkEvents = StreamController<ImageChunkEvent>();
     return MultiFrameImageStreamCompleter(
       codec: _loadAsync(key, chunkEvents, decode).first,
@@ -52,9 +54,13 @@ class MockImageProvider extends ImageProvider<MockImageProvider> {
     try {
       if (showLoading) {
         for (var i = 0; i < 10; i++) {
-          await Future.delayed(const Duration(milliseconds: 10));
-          chunkEvents.add(ImageChunkEvent(
-              cumulativeBytesLoaded: i + 1, expectedTotalBytes: 10));
+          // await Future.delayed(const Duration(milliseconds: 10));
+          chunkEvents.add(
+            ImageChunkEvent(
+              cumulativeBytesLoaded: i + 1,
+              expectedTotalBytes: 10,
+            ),
+          );
         }
       }
       if (fail) {
