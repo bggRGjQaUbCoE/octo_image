@@ -1,10 +1,11 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:octo_image/octo_image.dart';
-import 'package:octo_image/src/errors.dart';
-import 'package:octo_image/src/placeholders.dart';
-import 'package:octo_image/src/progress_indicators.dart';
 import 'package:piliplus_share/image_layout/image_layout.dart';
+
+import 'errors.dart';
+import 'placeholders.dart';
+import 'progress_indicators.dart';
 
 List<OctoPlaceholderBuilder> placeholderBuilders = [
   OctoPlaceholder.circularProgressIndicator(),
